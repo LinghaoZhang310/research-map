@@ -2,6 +2,7 @@
 # Related themes are placed next to each other around the ring.
 
 layout: bubbles
+mosaic: true
 timeline: switch
 
 themes:

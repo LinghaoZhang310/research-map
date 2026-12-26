@@ -935,6 +935,7 @@ def build(papers_path, themes_path, out_dir, extra=None):
     E = links(papers, tdoc, Path(papers_path).resolve().parent)
     where = places(papers, tdoc, Path(themes_path).name)
     overlap, net, part = layout == "overlap", layout == "network", layout == "partition"
+    mosaic = bool(tdoc.get("mosaic")) and not part
 
     def draw(tall=False, beside=False):  # the map: positions, theme names, circles, height, other extents
         if net:
@@ -965,6 +966,7 @@ def build(papers_path, themes_path, out_dir, extra=None):
         tpos, ghost, axis, Ht = timeline(papers, themes, wide["W"], 70 * len(themes) + 60)
         layouts["wide"].update(H=Ht, Ht=Ht, time=tpos, ghost=ghost, axis=axis)
         layouts["tall"]["H"] = layouts["tall"]["Ht"]
+    if part or mosaic:
         data_part = dict(zip(("columns", "strands"), columns(themes, Path(themes_path).name)))
     view = str(tdoc.get("timeline") or "switch").strip().lower()
     if view not in ("switch", "beside"):
@@ -1010,16 +1012,16 @@ def build(papers_path, themes_path, out_dir, extra=None):
             u=str(p.get("url") or "").strip(), s=plain(p.get("summary")), ab=trim(p.get("abstract")), f=p.get("image") or "",
             th=p["theme"], **({"ts": p["themes"]} if len(p["themes"]) > 1 else {}),
             **({"ps": p["posted"]} if p["posted"] else {}), **({"n": tag(p)} if net else {}),
-            **({"n": cell_name(p), "sv": cell_venue(p)} if part else {}), **({"rr": True} if part and p["revise"] else {}),
+            **({"n": cell_name(p), "sv": cell_venue(p)} if (part or mosaic) else {}), **({"rr": True} if (part or mosaic) and p["revise"] else {}),
             **({"sk": p["art"]} if p["art"] else {}),
-            **({"st": p["start"]} if part and p.get("start") else {}),
+            **({"st": p["start"]} if (part or mosaic) and p.get("start") else {}),
             **({"wh": p["where"]} if where and p["where"] else {})) for i, p in enumerate(papers)],
-        links=E, **({"why": 1} if tdoc.get("links") else {}), **({"where": where} if where else {}), **(data_part if part else {}), **({"open": "themes"} if zoom else {}),
+        links=E, **({"why": 1} if tdoc.get("links") else {}), **({"where": where} if where else {}), **(data_part if (part or mosaic) else {}), **({"mosaic": 1} if mosaic else {}), **({"open": "themes"} if zoom else {}),
     )
     css = (HERE / "src" / "map.css").read_text(encoding="utf-8")
     js = (HERE / "src" / "map.js").read_text(encoding="utf-8")
     # the code of layout: partition goes in only when it is used
-    js = js.replace("    /*PARTITION*/\n", (HERE / "src" / "partition.js").read_text(encoding="utf-8") + "\n" if part else "", 1)
+    js = js.replace("    /*PARTITION*/\n", (HERE / "src" / "partition.js").read_text(encoding="utf-8") + "\n" if (part or mosaic) else "", 1)
     js = js.replace("/*DATA*/null", json.dumps(data, ensure_ascii=True, separators=(",", ":")), 1)
     js = js.replace('/*CSS*/""', json.dumps(css, ensure_ascii=True), 1)
     js = "// research-map " + VERSION + ", https://github.com/xuyiqing/research-map\n" + js
