@@ -104,11 +104,14 @@
     };
 
     /*PARTITION*/
+    var activeView = "map";
     var render = function (mode) {
-      var beside = mode === "beside", B = D.layouts[mode], panes = [];
+      var beside = mode === "beside", B = D.layouts[mode], panes = [], hasMosaic = !!D.mosaic && !beside && D.style !== "partition";
       box.innerHTML = '<div class="' + (beside ? "rmap-row" : "rmap-wrap") + '"></div>' +
         '<p class="rmap-key"><span class="rmap-k"><i class="rmap-dot"></i>Published <i class="rmap-dot rmap-hollow"></i>Working paper</span>' +
-        (beside ? "" : '<span class="rmap-views"><a href="#" data-mv="map" class="rmap-on">Map</a> \u00b7 <a href="#" data-mv="time">Timeline</a></span>') + "</p>";
+        (beside ? "" : '<span class="rmap-views"><a href="#" data-mv="map" class="rmap-on">Map</a>' +
+          (hasMosaic ? ' \u00b7 <a href="#" data-mv="mosaic">Mosaic</a>' : "") +
+          ' \u00b7 <a href="#" data-mv="time">Timeline</a></span>') + "</p>";
       var host = box.firstChild;
       if (beside) {
         // the map and the timeline side by side, each pane as wide as its drawing, so both share one scale
@@ -138,6 +141,37 @@
             box.querySelectorAll("[data-mv]").forEach(function (b) { b.classList.toggle("rmap-on", b === a); });
           });
         });
+      } else if (hasMosaic) {
+        // Map (bubbles/overlap/network) · Mosaic (partition) · Timeline
+        var two = [document.createElement("div"), document.createElement("div")];
+        two.forEach(function (w, i) { w.className = "rmap-wrap"; w.hidden = i > 0; host.appendChild(w); });
+        var mapPane = pane(two[0], two[0], B, "both", panes), cellsPane = null;
+        panes.push(mapPane);
+        var setView = function (v) {
+          activeView = v;
+          var isMosaic = v === "mosaic";
+          panes.forEach(function (q) { q.outside(); });
+          two[0].hidden = isMosaic;
+          two[1].hidden = !isMosaic;
+          box.querySelector(".rmap-k").hidden = isMosaic;
+          box.querySelectorAll("[data-mv]").forEach(function (b) { b.classList.toggle("rmap-on", b.dataset.mv === v); });
+          if (isMosaic) {
+            if (!cellsPane) {
+              cellsPane = partition(two[1]);
+              if (D.where) cellsPane.where(inPlace);
+              panes.push(cellsPane);
+            }
+          } else {
+            mapPane.setMode(v === "time");
+          }
+        };
+        box.querySelectorAll("[data-mv]").forEach(function (a) {
+          a.addEventListener("click", function (e) {
+            e.preventDefault();
+            setView(a.dataset.mv);
+          });
+        });
+        if (activeView !== "map") setView(activeView);
       } else panes.push(pane(host, host, B, "both", panes));
       if (D.where) box.insertBefore(whereBar(panes), host);
       cur.esc = function () { panes.forEach(function (q) { q.esc(); }); };
@@ -710,17 +744,20 @@
       };
       // the map and the timeline may differ in height: grow the box before the dots move, shrink it after
       var setH = function (h) { svg.setAttribute("viewBox", "0 0 " + W + " " + h); };
-      if (view === "both") box.querySelectorAll("[data-mv]").forEach(function (a) {
+      var switchMode = function (time) {
+        closePop(); nudge(null);
+        if (themeOn !== null) showTheme(themeOn);
+        svg.classList.toggle("rmap-time", time);
+        var h = time ? Ht : H, now = +svg.getAttribute("viewBox").split(" ")[3];
+        if (h > now) setH(h);
+        animate(P.map(function (p) { return time ? p.tm : p.m; }), function () { setH(h); });
+      };
+      api.setMode = switchMode;
+      if (view === "both" && !D.mosaic) box.querySelectorAll("[data-mv]").forEach(function (a) {
         a.addEventListener("click", function (e) {
           e.preventDefault();
           box.querySelectorAll("[data-mv]").forEach(function (b) { b.classList.toggle("rmap-on", b === a); });
-          closePop(); nudge(null);
-          if (themeOn !== null) showTheme(themeOn);
-          var time = a.dataset.mv === "time";
-          svg.classList.toggle("rmap-time", time);
-          var h = time ? Ht : H, now = +svg.getAttribute("viewBox").split(" ")[3];
-          if (h > now) setH(h);
-          animate(P.map(function (p) { return time ? p.tm : p.m; }), function () { setH(h); });
+          switchMode(a.dataset.mv === "time");
         });
       });
       // what the other pane asks for

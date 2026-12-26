@@ -11,6 +11,7 @@
 .rmap-row > .rmap-wrap { min-width: 0; }
 .rmap-svg { width: 100%; height: auto; display: block; overflow: visible; margin: 0 auto; }
 .rmap-key { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 18px; color: var(--rmap-muted); font-size: 13px; margin: 6px 0 0; }
+.rmap-views { margin-left: auto; }
 .rmap-views a.rmap-on { color: var(--rmap-ink); font-weight: 600; }
 .rmap-key .rmap-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--rmap-muted); border: 2px solid var(--rmap-muted); margin: 0 4px -1px 10px; }
 .rmap-key .rmap-dot:first-child { margin-left: 0; }
