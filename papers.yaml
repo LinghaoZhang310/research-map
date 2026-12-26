@@ -1,360 +1,211 @@
-# Your papers. Replace this example (a made-up scholar, made-up papers) with your own.
-#
-# name:   your name as it appears in author lists; it is shown in bold on the cards
-# title:  the page heading (optional)
-# intro:  one line under the heading (optional; **word** makes a word bold)
-#
-# Each paper:
-#   key       a short unique id, used in themes.yaml (e.g. placeholder2024nonresponse)
-#   title     the full title (in quotes if it contains a colon)
-#   handle    optional: a short label shown when you point at the dot (for long titles)
-#   label     optional, for layout: network and partition: two or three words that name the paper
-#   where     optional: the place or places the paper is about, e.g. [Brazil, Mexico]; with where: in
-#             themes.yaml, buttons above the map light up the papers set in one place
-#   authors   a list of names
-#   year      a year, or a word such as "forthcoming"
-#   status    published (filled dot) or working (hollow dot); default published. revise (revise and
-#             resubmit) is striped with layout: partition and a working paper everywhere else
-#   short_venue, start   optional, for layout: partition: the line under the name in a paper's cell, and
-#             where the paper starts on the map; see the README
-#   posted    optional, for a published paper: the year it first came out as a working paper. The
-#             timeline then shows that year too when you point at the paper
-#   sketch    optional, for layout: partition with open: themes: a small drawing of the paper's idea, an SVG
-#             file in one color, e.g. sketches/placeholder2024nonresponse.svg; see the README
-#   venue     the journal or "Working paper"
-#   url       where the paper lives (a PDF, a journal page, SSRN, arXiv ...)
-#   summary   optional: one sentence shown on the card instead of the abstract
-#   abstract  the abstract; its words decide which papers are linked
-#   image     optional: a picture for the card, e.g. images/placeholder2024nonresponse.png
+# Linghao Zhang's publications and working papers
+# Synced from https://sites.google.com/view/linghaozhang/
 
-name: Alex Placeholder
-title: "Fictional example: Alex Placeholder's research map"
-intro: "A **MADE-UP** scholar with **MADE-UP** papers, coauthors and journals, to show what the map looks like."
+name: Linghao Zhang
+title: "Linghao Zhang: Research Map"
+intro: "Published papers and working papers on **corporate finance**, **ESG & CSR**, **financial liberalization**, and **government policy**."
 
 papers:
 
-  # --- Survey methods ---------------------------------------------------------------------------
+  # --- Financial Liberalization & Capital Markets ------------------------------------------------
 
-  - key: placeholder2026satisficing
-    title: "Speeders and Straightliners: Detecting Satisficing in Online Panels"
-    handle: Detecting Satisficing in Online Panels
-    authors: [Alex Placeholder, A. Coauthor]
+  - key: rehman2024interest
+    title: "Does Interest Rate Liberalization Affect Corporate Debt Structure?"
+    handle: Interest Rate Liberalization & Debt Structure
+    label: Rate liberalization & debt
+    authors: [Obaid Ur Rehman, Linghao Zhang, Kai Wu]
+    year: 2024
+    status: published
+    venue: Journal of Financial Research
+    short_venue: JFR 2024
+    url: https://doi.org/10.1111/jfir.12449
+    abstract: >
+      This study examines how interest rate deregulation affects debt structure of Chinese listed
+      firms through two quasi-natural experiments: the cap removal (2002-2006) and floor removal
+      (2011-2015). Following deregulation, risky firms increase short-term debt while decreasing
+      long-term and total debt, whereas non-risky firms exhibit opposite patterns. These changes
+      reflect increased borrowing costs for risky firms and reduced costs for non-risky firms due
+      to enhanced banking competition, shaping corporate financial strategies and growth prospects.
+
+  - key: rehman2026bank
+    title: "Bank Signals and Bond Spreads: Price Discovery in Lending Rate Liberalization"
+    handle: Bank Signals and Bond Spreads
+    label: Bank signals & bonds
+    authors: [Obaid Ur Rehman, Linghao Zhang, Kai Wu, Wen Li]
     year: 2026
     status: working
-    venue: Working paper (fictional)
-    url: https://example.org/placeholder2026satisficing
-    label: Speeders in panels
-    sketch: sketches/placeholder2026satisficing.svg
-    where: [United States, Germany]
+    venue: Working paper (Under Review)
+    short_venue: Under Review
     abstract: >
-      Respondents in online panels often answer quickly and pick the same option down a grid. We
-      compare six ways to flag such satisficing respondents using response times, grid patterns and
-      attention checks across four online panels. Simple response-time cutoffs flag many careful
-      respondents, while a combined score recovers known low-effort answers best. Dropping flagged
-      respondents changes few substantive estimates but shrinks their variance.
+      This paper shows that lending rate liberalization in China significantly altered corporate
+      bond credit spreads by better pricing firm-specific risk, thereby influencing firms'
+      financing costs and banks' lending behavior.
 
-  - key: placeholder2025weighting
-    title: Weighting Online Panels to Election Benchmarks
-    authors: [Alex Placeholder, B. Coauthor]
+  - key: zhang2026info
+    title: "The Informational Externalities of Banking Liberalization: Evidence from Analyst Forecast Accuracy"
+    handle: Banking Liberalization & Analyst Accuracy
+    label: Banking & analysts
+    authors: [Linghao Zhang, Yi Liu, Yanfei Wu, Kai Wu]
+    year: 2026
+    status: revise
+    venue: "R&R Round 1, Accounting and Business Research"
+    short_venue: R&R, ABR
+    abstract: >
+      China's two interest rate liberalization reforms of removing the upper and lower limits on
+      loan interest rates have opposite effects on the accuracy of analysts' forecasts. This
+      highlights how macro banking policies affect firms and ultimately lead to changes in
+      analyst behavior.
+
+  - key: zhao2026foreign
+    title: "The Unintended Consequence of Opening Up: Foreign Shareholder Entry and Analyst Forecast Errors"
+    handle: Foreign Brokerage Entry & Analyst Errors
+    label: Foreign entry & analysts
+    authors: [Yu Zhao, Linghao Zhang, Dongmin Kong]
+    year: 2026
+    status: revise
+    venue: "R&R Round 1, Journal of Accounting and Public Policy"
+    short_venue: R&R, JAPP
+    abstract: >
+      This study uses a staggered Difference-in-Differences design on data from 2009 to 2024 to
+      show that foreign capital entry into Chinese brokerages significantly increases analyst
+      forecast errors due to reduced analyst effort and strategic resource reallocation,
+      suggesting that institutional friction in relationship-based economies outweighs the
+      technical advantages of foreign ownership.
+
+  # --- ESG, CSR & Corporate Activism -------------------------------------------------------------
+
+  - key: tao2025esg
+    title: "ESG, ESG Disagreement and Maturity Mismatch between Investment and Financing: Evidence from China"
+    handle: ESG Disagreement & Maturity Mismatch
+    label: ESG & maturity mismatch
+    authors: [Ye Tao, Linghao Zhang, Yiwen Ma]
     year: 2025
-    posted: 2022
-    venue: Fictional Methods Review
-    url: https://example.org/placeholder2025weighting
-    label: Weighting panels
-    sketch: sketches/placeholder2025weighting.svg
-    where: [United States]
+    status: published
+    venue: "Business Ethics, the Environment and Responsibility"
+    short_venue: BEER 2025
+    url: https://doi.org/10.1111/beer.12851
     abstract: >
-      Online panels are cheap but their respondents differ from the population. We test whether
-      weighting online panels on past vote and turnout, in addition to demographics, brings survey
-      estimates closer to official election results. Weighting on past vote removes about half of the
-      remaining error in vote-share estimates, but it does little for questions unrelated to politics.
+      This study investigates how Environmental, Social, and Governance (ESG) performance and
+      disagreement in ESG ratings influence the maturity mismatch between corporate investment and
+      financing (MMIF). Firms with higher ESG scores exhibit a lower degree of MMIF by relaxing
+      financing constraints, whereas disagreement across ESG rating agencies diminishes this
+      beneficial effect, especially for non-state-owned enterprises and firms with greater
+      information asymmetry.
 
-  - key: placeholder2024nonresponse
-    title: "Who Answers? Nonresponse Bias in Telephone and Online Surveys"
-    handle: Nonresponse Bias in Phone and Online Surveys
-    authors: [Alex Placeholder, C. Coauthor, D. Coauthor]
-    year: 2024
-    venue: Journal of Fictional Politics
-    url: https://example.org/placeholder2024nonresponse
-    label: Who answers?
-    sketch: sketches/placeholder2024nonresponse.svg
-    where: [United States]
-    abstract: >
-      Falling response rates raise the worry that people who answer surveys differ from those who do
-      not. Linking a telephone survey and an online survey to a voter file, we measure nonresponse bias
-      directly. Respondents in both modes are more likely to have voted and to be interested in
-      politics; weighting on demographics removes little of this nonresponse bias.
-
-  - key: placeholder2023list
-    title: "Asking About Sensitive Topics: A Validation Study of List Experiments"
-    authors: [Alex Placeholder, E. Coauthor]
-    year: 2023
-    posted: 2020
-    venue: Fictional Methods Review
-    url: https://example.org/placeholder2023list
-    label: List experiments
-    sketch: sketches/placeholder2023list.svg
-    where: [Brazil]
-    abstract: >
-      List experiments let respondents report sensitive behavior without revealing their own answer.
-      We validate list experiments against official records of a sensitive behavior and find that they
-      reduce underreporting but add noise. We give guidance on design: the number of control items,
-      their correlation, and the sample size needed for useful estimates.
-
-  - key: placeholder2021mode
-    title: Mode Effects in Mixed-Mode Surveys
-    authors: [C. Coauthor, Alex Placeholder]
-    year: 2021
-    venue: Fictional Opinion Quarterly
-    url: https://example.org/placeholder2021mode
-    label: Mode effects
-    sketch: sketches/placeholder2021mode.svg
-    where: [Germany]
-    abstract: >
-      Many surveys now combine telephone, online and mail modes. Randomly assigning respondents to
-      modes, we separate mode effects on answers from differences in who responds in each mode. Mode
-      effects are large for sensitive questions and small for factual ones; online respondents give
-      fewer socially desirable answers.
-
-  - key: placeholder2019attention
-    title: Attention Checks and Data Quality in Online Surveys
-    authors: [Alex Placeholder]
-    year: 2019
-    venue: Fictional Methods Review
-    url: https://example.org/placeholder2019attention
-    label: Attention checks
-    sketch: sketches/placeholder2019attention.svg
-    where: [United States]
-    abstract: >
-      Attention checks are a common screen for careless respondents in online surveys. In three
-      experiments, failing an attention check predicts lower data quality, but excluding those who fail
-      changes the sample in ways that bias estimates. We recommend reporting results with and without
-      the exclusion rather than dropping respondents by default.
-
-  - key: placeholder2017panel
-    title: Panel Conditioning in Long-Running Political Surveys
-    authors: [Alex Placeholder, F. Coauthor]
-    year: 2017
-    venue: Journal of Fictional Politics
-    url: https://example.org/placeholder2017panel
-    label: Panel conditioning
-    sketch: sketches/placeholder2017panel.svg
-    where: [Germany]
-    abstract: >
-      Answering the same political questions repeatedly may change how panel members think and act.
-      Comparing fresh respondents with long-time members of a political panel, we find that panel
-      conditioning raises reported interest in politics and reported turnout, but not opinions on
-      policy questions.
-
-  - key: placeholder2015social
-    title: Social Desirability and Self-Reported Political Behavior
-    authors: [Alex Placeholder]
-    year: 2015
-    venue: Fictional Opinion Quarterly
-    url: https://example.org/placeholder2015social
-    label: Social desirability
-    sketch: sketches/placeholder2015social.svg
-    where: [United States, Brazil]
-    abstract: >
-      People overstate behavior they see as good citizenship. Using a question wording experiment, we
-      show that face-saving response options reduce reported turnout, reported donations and reported
-      attendance at political meetings, consistent with social desirability bias in self-reports.
-
-  # --- Elections and turnout ---------------------------------------------------------------------
-
-  - key: placeholder2026mail
-    title: Mail Voting and the Turnout of Young Voters
-    authors: [Alex Placeholder, G. Coauthor]
-    year: 2026
-    status: working
-    venue: Working paper (fictional)
-    url: https://example.org/placeholder2026mail
-    label: Mail voting
-    sketch: sketches/placeholder2026mail.svg
-    where: [United States]
-    abstract: >
-      Several states moved to sending every registered voter a mail ballot. Using the staggered
-      adoption of all-mail elections across counties and individual records from the voter file, we
-      estimate effects on turnout by age. Mail voting raises the turnout of young voters most, by about
-      four points, and the effect grows in later elections.
-
-  - key: placeholder2025registration
-    title: "Automatic Voter Registration: Who Joins the Rolls and Who Votes"
-    handle: Automatic Voter Registration
-    authors: [G. Coauthor, Alex Placeholder, H. Coauthor]
-    year: forthcoming
-    venue: Review of Fictional Elections
-    url: https://example.org/placeholder2025registration
-    label: Automatic registration
-    sketch: sketches/placeholder2025registration.svg
-    where: [United States]
-    abstract: >
-      Automatic voter registration adds people to the voter rolls when they visit a state agency. We
-      follow new registrants in the voter file and find that automatic registration adds many people
-      who would not have registered, but few of them vote in the next election. Turnout gains are
-      concentrated among young and recently moved residents.
-
-  - key: placeholder2024polling
-    title: Polling Place Closures and Turnout
-    authors: [Alex Placeholder, H. Coauthor]
-    year: 2024
-    venue: Journal of Fictional Politics
-    url: https://example.org/placeholder2024polling
-    label: Polling place closures
-    sketch: sketches/placeholder2024polling.svg
-    where: [United States]
-    abstract: >
-      Counties closed polling places after rules for oversight changed. Comparing voters whose polling
-      place closed with neighbors whose polling place stayed open, we find that a closure lowers
-      election day turnout by two points; mail voting makes up only part of the drop. Effects are
-      largest where the new polling place is far away.
-
-  - key: placeholder2022validated
-    title: "Overreporting Turnout: Evidence from Validated Vote in Surveys"
-    authors: [Alex Placeholder, D. Coauthor]
-    year: 2022
-    venue: Fictional Opinion Quarterly
-    url: https://example.org/placeholder2022validated
-    label: Overreported turnout
-    sketch: sketches/placeholder2022validated.svg
-    where: [United States, Germany, Brazil]
-    abstract: >
-      Surveys report turnout well above official figures. Matching respondents from three surveys to
-      the voter file, we separate overreporting from the higher turnout of people who take surveys.
-      Overreporting is most common among educated and politically interested respondents, so
-      self-reported turnout overstates the gap in turnout between groups.
-
-  - key: placeholder2020wait
-    title: Waiting Times at the Polls
-    authors: [H. Coauthor, Alex Placeholder]
-    year: 2020
-    venue: Review of Fictional Elections
-    url: https://example.org/placeholder2020wait
-    label: Waiting to vote
-    sketch: sketches/placeholder2020wait.svg
-    where: [United States]
-    abstract: >
-      Long lines on election day may keep people from voting. Using smartphone location data from
-      polling places, we measure waiting times nationwide. Voters in poorer neighborhoods wait longer;
-      a long wait in one election lowers the chance a voter turns out in the next election.
-
-  - key: placeholder2018reminders
-    title: Do Text Message Reminders Raise Turnout?
-    authors: [Alex Placeholder, J. Coauthor]
-    year: 2018
-    venue: Journal of Fictional Politics
-    url: https://example.org/placeholder2018reminders
-    label: Text reminders
-    sketch: sketches/placeholder2018reminders.svg
-    where: [Brazil]
-    abstract: >
-      In a field experiment with half a million registered voters, we sent text message reminders
-      before a local election. Reminders raised turnout by less than one point overall, and more for
-      voters who had voted in the last local election. Reminders that named the polling place worked
-      best.
-
-  - key: placeholder2016local
-    title: Turnout in Local Elections
-    authors: [Alex Placeholder]
-    year: 2016
-    venue: Review of Fictional Elections
-    url: https://example.org/placeholder2016local
-    label: Local elections
-    sketch: sketches/placeholder2016local.svg
-    where: [Germany]
-    abstract: >
-      Turnout in local elections is often below a quarter of registered voters. Using election
-      results from two thousand cities, we show that holding local elections on the same day as
-      national elections doubles turnout and makes local voters look more like the city's residents.
-
-  # --- Climate opinion -----------------------------------------------------------------------------
-
-  - key: placeholder2026heat
-    title: Heat Waves and Climate Change Concern
-    authors: [Alex Placeholder, I. Coauthor]
-    year: 2026
-    status: working
-    venue: Working paper (fictional)
-    url: https://example.org/placeholder2026heat
-    label: Heat waves
-    sketch: sketches/placeholder2026heat.svg
-    where: [United States]
-    abstract: >
-      Do people worry more about climate change after a local heat wave? Linking daily temperature
-      records to a large rolling survey, we find that concern about climate change rises after
-      unusually hot weeks and fades within a month. The rise is similar across party lines.
-
-  - key: placeholder2025carbon
-    title: Framing a Carbon Tax
-    authors: [I. Coauthor, Alex Placeholder]
+  - key: ma2025tax
+    title: "The Cost of ESG Rating Disagreement: Increased Corporate Tax Avoidance in China"
+    handle: ESG Rating Disagreement & Tax Avoidance
+    label: ESG disagreement & tax
+    authors: [Yiwen Ma, Seoklin Yim, Linghao Zhang]
     year: 2025
+    status: published
+    venue: International Tax and Public Finance
+    short_venue: ITPF 2025
+    url: https://doi.org/10.1007/s10797-025-09927-3
+    abstract: >
+      This paper examines the relationship between ESG rating disagreement and corporate tax
+      avoidance using data from Chinese-listed firms during 2015-2022. Greater ESG rating
+      disagreement significantly increases corporate tax avoidance even after controlling for ESG
+      scores. Leveraging staggered international rater coverage in an IV design, we show that
+      higher disagreement raises financing constraints and weakens market power, prompting firms
+      to cut taxes to preserve internal funding.
+
+  - key: yue2026nationalism
+    title: "The Substitution Effect of Corporate Rhetorical Nationalism on Corporate Social Responsibility: Evidence from Chinese Firms"
+    handle: Corporate Rhetorical Nationalism & CSR
+    label: Rhetorical nationalism & CSR
+    authors: [Lori Qingyuan Yue, Linghao Zhang, Yusaku Takeda]
+    year: 2026
+    status: revise
+    venue: "R&R Round 1, Strategic Management Journal"
+    short_venue: R&R, SMJ
+    abstract: >
+      Corporate rhetorical nationalism may serve as a substitute for corporate social
+      responsibility. By redirecting attention from their social welfare efforts toward national
+      interests, firms make it more difficult for stakeholders to monitor these contributions and
+      can justify reduced support for immediate stakeholders by emphasizing contributions to
+      broader national goals.
+
+  # --- Technology Adoption & Digital Governance --------------------------------------------------
+
+  - key: zhang2025common
+    title: "How Common Institutional Investors Adapts to Early Technology Adaption"
+    handle: Common Institutional Investors & Tech Adoption
+    label: Common investors & tech
+    authors: [Linghao Zhang, Xinwei Jin, Kai Wu]
+    year: 2025
+    status: published
+    venue: Journal of Business Research
+    short_venue: JBR 2025
+    url: https://doi.org/10.1016/j.jbusres.2025.115514
+    abstract: >
+      We examine how common institutional investors (CIIs) adapt to firms' early adoption of
+      intelligent manufacturing (IM) technologies in China using a staggered DID design based on
+      China's IM Pilot projects. CIIs significantly increase their ownership after IM adoption via
+      profitability and innovation channels, generating spillover effects to non-pilot firms and
+      reducing stock price crash risk.
+
+  - key: qin2026robot
+    title: "Economic Policy Uncertainty and Industrial Robot Adoption: Evidence from China"
+    handle: Policy Uncertainty & Industrial Robots
+    label: EPU & robot adoption
+    authors: [Jiaqi Qin, Linghao Zhang]
+    year: 2026
     status: working
-    venue: Working paper (fictional)
-    url: https://example.org/placeholder2025carbon
-    label: Framing a carbon tax
-    sketch: sketches/placeholder2025carbon.svg
-    where: [United States, Germany, Brazil, India]
+    venue: Working paper (Preparing to Submit)
+    short_venue: Working paper
     abstract: >
-      Support for a carbon tax depends on how it is described. In a survey experiment in four
-      countries, telling respondents that revenue is returned as a dividend raises support for a carbon
-      tax by ten points; mentioning climate change in the framing has little effect once the dividend
-      is described.
+      Increased economic policy uncertainty (EPU) leads to a significant increase in industrial
+      robot penetration. This paper challenges the traditional real options view that uncertainty
+      delays investment, supporting growth options theory and the Oi-Hartman-Abel effect in
+      advanced technology adoption.
 
-  - key: placeholder2024weather
-    title: Extreme Weather and Vote Choice
-    authors: [Alex Placeholder, I. Coauthor, F. Coauthor]
-    year: 2024
-    posted: 2022
-    venue: Journal of Fictional Politics
-    url: https://example.org/placeholder2024weather
-    label: Extreme weather
-    sketch: sketches/placeholder2024weather.svg
-    where: [Germany]
+  - key: zhang2026privacy
+    title: "Building Trust, Hiring More: The Role of Privacy Policies in Workforce Growth"
+    handle: Privacy Policies & Workforce Growth
+    label: Privacy policies & hiring
+    authors: [Linghao Zhang, Qiubo Li, Yiwen Ma, Shaoran Li]
+    year: 2026
+    status: working
+    venue: Working paper (Under Review)
+    short_venue: Under Review
     abstract: >
-      Floods and wildfires may change how people vote. Comparing election results in counties hit by
-      extreme weather with similar counties nearby, we find small gains for green parties after a
-      disaster and a drop in turnout where damage was severe. Effects fade by the following election.
+      This study examines how the voluntary adoption of a Data and Privacy Security Protection
+      System (DPSPS) by Chinese firms leads to increased employment, countering fears of
+      technological unemployment. DPSPS implementation creates demand for specialized technical
+      personnel and improves firm performance, encouraging further hiring in the era of big data
+      and AI.
 
-  - key: placeholder2023trust
-    title: Trust in Scientists and Climate Policy Support
-    authors: [E. Coauthor, Alex Placeholder]
-    year: 2023
-    venue: Fictional Opinion Quarterly
-    url: https://example.org/placeholder2023trust
-    label: Trust in scientists
-    sketch: sketches/placeholder2023trust.svg
-    where: [United States]
-    abstract: >
-      People who trust scientists support climate policy more. Using panel survey data, we show that
-      changes in trust in scientists predict later changes in support for climate policy, but not the
-      reverse. A survey experiment confirms that endorsements by scientists raise support among those
-      who trust scientists.
+  # --- Government Policy & Financial Stability ---------------------------------------------------
 
-  - key: placeholder2021local
-    title: Local Opposition to Wind Farms
-    authors: [Alex Placeholder, J. Coauthor]
-    year: 2021
-    venue: Fictional Opinion Quarterly
-    url: https://example.org/placeholder2021local
-    label: Wind farms
-    sketch: sketches/placeholder2021local.svg
-    where: [Germany]
+  - key: qin2025approval
+    title: "Reform of the Investment Approval System and Corporate Investment and Financing Term Matching: Evidence from the Online Approval and Supervision Platform for Investment Projects"
+    handle: Investment Approval Reform & Maturity Matching
+    label: Approval reform & maturity
+    authors: [JiaQi Qin, Linghao Zhang, Zhenbang Ma]
+    year: 2025
+    status: published
+    venue: "Journal of Finance and Economics (财经研究)"
+    short_venue: JFE (财经研究) 2025
+    url: https://qks.sufe.edu.cn/J/CJYJ/Article/Details/A0rdaLNOW3-7ClN-Hg4n-YBkz-dvqxK25PqQtS/CN
     abstract: >
-      Most people support renewable energy but some oppose projects near their homes. Surveying
-      residents before and after wind farms were built, we find that local opposition falls once the
-      wind farms operate, especially where residents share in the revenue.
+      Using provincial and municipal online approval and supervision platforms for investment
+      projects since 2015 as a quasi-natural experiment in a staggered DID design, this article
+      shows that investment approval system reform significantly alleviates corporate investment
+      and financing maturity mismatch by curbing inefficient investment and easing financing
+      constraints caused by information asymmetry.
 
-  - key: placeholder2019measuring
-    title: Measuring Climate Change Attitudes in Surveys
-    authors: [Alex Placeholder, C. Coauthor]
-    year: 2019
-    venue: Fictional Methods Review
-    url: https://example.org/placeholder2019measuring
-    label: Measuring attitudes
-    sketch: sketches/placeholder2019measuring.svg
-    where: [United States, India]
+  - key: gao2026centralbank
+    title: "Central Bank Financial Stability Communication and Risks in Private Lending: Micro-Evidence Based on Expected Channels (央行金融稳定沟通与非正规金融风险)"
+    handle: Central Bank Communication & Private Lending
+    label: Central bank & private lending
+    authors: [Haoyu Gao, Linghao Zhang, Yujing Wang]
+    year: 2026
+    status: working
+    venue: Working paper (Preparing to Submit)
+    short_venue: Working paper
     abstract: >
-      Survey questions about climate change differ widely in wording, which makes estimates hard to
-      compare. In a large question wording experiment, we show that measured concern about climate
-      change moves by up to twenty points with wording, and we propose a short battery of questions
-      that gives stable estimates across survey modes.
+      This study investigates the impact of central bank financial stability communication on
+      informal lending markets using text analysis and 2.7 million legal judgment documents.
+      Positive communication significantly mitigates private lending risks by lowering interest
+      rates and collateral demands while boosting debtors' confidence and repayment performance.
