@@ -209,3 +209,52 @@ papers:
       informal lending markets using text analysis and 2.7 million legal judgment documents.
       Positive communication significantly mitigates private lending risks by lowering interest
       rates and collateral demands while boosting debtors' confidence and repayment performance.
+
+  - key: gao2026employment
+    title: "The Employment-Stabilizing Effect of Unified Registration Reform for Movable Property and Rights Guarantees (动产和权利担保统一登记改革的稳就业效应)"
+    handle: Unified Collateral Registration & Employment
+    label: Collateral registry & hiring
+    authors: [Haoyu Gao, Yuting Hua, Linghao Zhang]
+    year: 2026
+    status: working
+    venue: Working paper
+    short_venue: Working paper
+    abstract: >
+      Exploiting China's staggered unified registration reform for movable property and rights
+      guarantees (2015-2023) in a continuous difference-in-differences design, this study shows
+      that reducing property-rights information frictions significantly boosts corporate
+      employment—a one-standard-deviation higher pre-reform exposure raises employment by about
+      2.43% (roughly 55 employees), driven by improved financing conditions and lower financial
+      risk.
+
+  - key: gao2026tfp
+    title: "Property-Rights Information Frictions and Corporate Total Factor Productivity: Evidence from the Unified Movable Collateral Registration System (产权信息摩擦与企业全要素生产率)"
+    handle: Property-Rights Frictions & Firm TFP
+    label: Collateral registry & TFP
+    authors: [Haoyu Gao, Zhengqi Wang, Linghao Zhang]
+    year: 2026
+    status: working
+    venue: Working paper
+    short_venue: Working paper
+    abstract: >
+      Using China's staggered rollout of the unified registration system for movable property and
+      rights guarantees (2015-2024), this paper finds that lowering property-rights information
+      frictions significantly raises corporate total factor productivity by easing financing
+      constraints, improving asset utilization, and enhancing capital allocation, driven mainly by
+      technical efficiency gains rather than technological progress or scale efficiency.
+
+  - key: gao2026crash
+    title: "The Property-Rights Foundation of Financial Market Stability: Evidence from the Unified Movable Collateral Registration System (金融市场稳定的产权基础)"
+    handle: Collateral Registration & Crash Risk
+    label: Collateral registry & crashes
+    authors: [Haoyu Gao, Linghao Zhang, Zhengqi Wang]
+    year: 2026
+    status: working
+    venue: Working paper
+    short_venue: Working paper
+    abstract: >
+      Using China's unified movable collateral registration reform (2015-2024) as a quasi-natural
+      experiment, this study shows that stronger financial property-rights infrastructure lowers
+      stock price crash risk by 6.75%-7.97% per standard deviation of pre-reform exposure. The
+      reform curbs bad-news hoarding and risk accumulation through improved information
+      verification and credit governance, while reducing idiosyncratic volatility.

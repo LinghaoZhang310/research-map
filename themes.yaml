@@ -11,7 +11,7 @@ themes:
     papers: [rehman2024interest, rehman2026bank, zhang2026info, zhao2026foreign]
   - name: Government Policy & Stability
     color: '#5a5ea8'
-    papers: [qin2025approval, gao2026centralbank]
+    papers: [qin2025approval, gao2026centralbank, gao2026employment, gao2026tfp, gao2026crash]
   - name: ESG & Corporate Responsibility
     color: '#5f8a3a'
     papers: [tao2025esg, ma2025tax, yue2026nationalism]
